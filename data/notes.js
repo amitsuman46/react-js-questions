@@ -1,0 +1,32 @@
+// Corrections and updates to the guides. Shown under the answer, labelled as not part of the original.
+// Keys are "<track>-<question number>". Values are HTML.
+window.NOTES = {
+  'js-2': '<code>typeof</code> can also return <code>"bigint"</code>. And <code>typeof null</code> is <code>"object"</code>, a long-standing quirk, which is why <code>null</code> needs its own check.',
+  'js-16': '<code>let</code> and <code>const</code> <em>are</em> hoisted, as the earlier hoisting answers say. They stay uninitialised until their declaration runs (the temporal dead zone), so early access throws instead of giving <code>undefined</code>.',
+  'js-53': 'The <code>true</code> defaults apply to properties created by normal assignment or object literals. With <code>Object.defineProperty()</code>, any flag you leave out defaults to <code>false</code>.',
+  'js-103': 'The 4 KB limit is per cookie, not per domain. Browsers allow many cookies for each domain.',
+  'js-108': '<code>fetch()</code> is a Web API, not part of the JavaScript language, though Node.js 18+ also ships it. You can track download progress by reading <code>response.body</code> as a stream.',
+  'js-111': 'Workers can use <code>fetch()</code> and IndexedDB, but <strong>not</strong> Web Storage: <code>localStorage</code> and <code>sessionStorage</code> are unavailable in workers.',
+  'js-113': '<strong>Do not use polyfill.io.</strong> The domain changed hands in 2024 and served malware to sites that embedded it. Bundle <code>core-js</code> yourself instead.',
+  'js-118': 'In real code, pass the exact target origin instead of <code>\'*\'</code>, and check <code>event.origin</code> in the listener before trusting the message.',
+  'js-142': 'Since ES2023, <code>WeakMap</code> keys and <code>WeakSet</code> values can also be symbols that are not registered with <code>Symbol.for()</code>.',
+  'js-144': 'Plain objects do have a defined order: integer-like keys first in ascending order, then string keys in insertion order, then symbols. Only <code>Map</code> keeps pure insertion order for every key.',
+  'js-180': '<code>X-XSS-Protection</code> is obsolete and modern browsers have dropped the filter. Rely on <code>Content-Security-Policy</code>.',
+  'js-184': 'Storing tokens in <code>localStorage</code> or <code>sessionStorage</code> is risky, because any XSS bug can read them. The usual advice is an <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code> cookie. The answer on handling sensitive data also says to avoid client-side storage.',
+  'js-185': 'The policy mainly stops scripts from <em>reading</em> cross-origin responses. Many cross-origin requests are still sent, which is why CSRF exists. Servers can relax the policy with CORS headers.',
+  'js-188': 'The generations work the other way round: new objects start in the <strong>young</strong> generation, and those that survive several collections are promoted to the <strong>old</strong> one. It depends on survival, not on how often an object is accessed.',
+  'react-15': 'As written, <code>Child</code> still re-renders with its parent. <code>useCallback</code> only helps here if you also wrap the child: <code>const Child = React.memo(...)</code>.',
+  'react-21': 'From React 19, function components receive <code>ref</code> as an ordinary prop, so new code no longer needs <code>forwardRef()</code>.',
+  'react-41': 'Without keys, React falls back to matching items by index and logs a warning. That is why reordering an unkeyed list can attach state to the wrong item.',
+  'react-51': 'In this example <code>data={{ value: computedValue }}</code> creates a new object on every render, which defeats <code>React.memo</code>. Pass the number directly, or memoize the whole object.',
+  'react-52': '<strong>Event pooling was removed in React 17.</strong> You can read the event asynchronously, and <code>e.persist()</code> does nothing. Say this in an interview: it is a common trick question.',
+  'react-57': '<code>React.lazy</code> loads component code, not data, so the example does not fetch a profile. For data, use a Suspense-enabled library or framework, or the <code>use()</code> API in React 19.',
+  'react-58': 'Import <code>BrowserRouter</code> (often <code>as Router</code>). The plain <code>Router</code> is a low-level component and will not work as shown. Also, server-side routing and server-side rendering are separate ideas, even though both get shortened to SSR here.',
+  'react-60': 'React 18 replaced these with <code>createRoot(container).render(&lt;App /&gt;)</code> and <code>hydrateRoot(container, &lt;App /&gt;)</code>, both from <code>react-dom/client</code>. React 19 removed the old functions.',
+  'react-64': 'Server Components became stable in React 19. They can be <code>async</code> functions that <code>await</code> data directly.',
+  'react-65': 'React Compiler can now add most of this memoization at build time. Understanding the manual tools still matters for interviews and existing code.',
+  'react-68': '<strong>Event pooling was removed in React 17</strong>, so the event object does persist and <code>event.persist()</code> does nothing. React 17 also moved its listeners from the document to the root container.',
+  'react-71': '<code>fetch</code> does not reject on HTTP errors such as 500, so check <code>response.ok</code> and throw. Roll back with a functional update that removes only the failed item. React 19 also adds <code>useOptimistic</code>.',
+  'react-74': 'Enzyme is no longer maintained and has no official adapter for React 18 or later. Use React Testing Library, which renders the full tree and tests what the user sees.',
+  'react-75': 'Server Components shipped as stable in React 19, although frameworks such as Next.js offered them earlier on top of React 18.'
+};
